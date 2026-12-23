@@ -3,9 +3,101 @@
 
 <head>
     <meta charset = "UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AUDIO VISUALIZER</title>
+
+    <!-- import google api for fonts ['Orbitron','Rubik Iso','Press Start 2P '] -->
+    <link rel= "stylesheet"
+        href="https://fonts.googleapis.com/css?family=Orbitron&family=Rubik+Iso&family=Press+Start+2P">
+
+    <style>
+        /* style for text */
+        h5 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 14px;
+            color: floralwhite;
+            text-align: center;
+            letter-spacing: 2px;
+            position: relative;
+            z-index: 1;
+        }
+        /* style for main title */
+        h1 {
+            font-family: 'Press Start 2P',monospace;
+            font-size: 48px;
+            letter-spacing: 5px;
+            color : #fafad2;
+            text-align: center;
+
+            text-shadow: 4px 4px 0px #3a3a3a, 0px 0px 20px rgba(0, 0, 0, 0.9);
+            margin-bottom: 30px;
+
+            position: relative;
+            z-index: 1;
+        }
+
+        /* animation rule for background movement */
+        @keyframes moveBackground {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100%{
+                background-position: 0% 50%;
+            }
+        }
+
+        .stars-block {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 3px;
+            height: 3px;
+            background: gold;
+            z-index: 0;
+
+            box-shadow: 
+                120px 80px 0px gold, 120px 80px 6px gold,
+                350px 210px 0px gold, 350px 210px 8px gold,
+                600px 90px 0px #ffd700, 600px 90px 5px #ffd700,
+                820px 300px 0px gold, 820px 300px 7px gold;
+
+            animation: Twinkle 3s infinite alternate; 
+            
+        }
+
+        @keyframes Twinkle{
+            0%{
+                opacity: 1;
+                transform: translateY(0px);
+            }
+            100%{
+                opacity: 0.3;
+                transform: translateY(-10px);
+            }
+        }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content:center;
+            align-items: center;
+            
+            background: linear-gradient(-45deg, #090514, #1f0933, #0b1d3a, #090514);
+            background-size: 400% 400%;
+            animation: moveBackground 12s ease infinite;
+            
+            color: floralwhite;
+            font-family: 'Orbitron',sans-serif;
+
+        }
+
+    </style>
 </head>
+
 <body>
-    <input type="file" id="file" accept="audio"
+    
 </body>
-</html>
