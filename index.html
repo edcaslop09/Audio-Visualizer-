@@ -49,8 +49,9 @@
             }
         }
 
+        /* star class rules, background */
         .stars-block {
-            position: fixed;
+            position: absolute;
             top: 0;
             left: 0;
             width: 3px;
@@ -58,16 +59,12 @@
             background: gold;
             z-index: 0;
 
-            box-shadow: 
-                120px 80px 0px gold, 120px 80px 6px gold,
-                350px 210px 0px gold, 350px 210px 8px gold,
-                600px 90px 0px #ffd700, 600px 90px 5px #ffd700,
-                820px 300px 0px gold, 820px 300px 7px gold;
+            box-shadow: 0 0 6px gold, 0 0 12px #ffa500;
 
             animation: Twinkle 3s infinite alternate; 
             
         }
-
+        /* animation for stars to twinkle */
         @keyframes Twinkle{
             0%{
                 opacity: 1;
@@ -78,6 +75,8 @@
                 transform: translateY(-10px);
             }
         }
+
+        /* body standar rules + background 400% bigger than actual size of device */
         body {
             margin: 0;
             min-height: 100vh;
@@ -95,9 +94,39 @@
 
         }
 
+        #space {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 0;
+        }
+
     </style>
 </head>
 
 <body>
+
+    <div id="space"></div>
+
+    <h1>AUDIO VISUALIZER</h1>
+    <h5>ENTER YOUR - .MP3 - FILE AND SEE SOUND WAVES</h5>
     
+    <script>
+
+        // loop of generating 100 stars spreaded all over background
+        const space = document.getElementById("space")
+        for (let i = 0; i< 100; i++) {
+            const star = document.createElement("div")
+            star.className = "stars-block";
+
+            star.style.left = Math.random() * 100 + "vw";
+            star.style.top = Math.random() * 100 + "vh";
+            star.style.animationDelay = Math.random() *3 + "s";
+
+            space.appendChild(star) 
+        }
+    </script>
 </body>
